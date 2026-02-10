@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv='cache-control' content='no-cache'>
+    <meta http-equiv='expires' content='0'>
+    <meta http-equiv='pragma' content='no-cache'>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Invoice (Dispatched Order)</title>
+    <link rel="stylesheet" href="">
+    <style type="text/css">
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p {
+        margin: 0;
+    }
+
+    th {
+        padding: 10px 0;
+    }
+
+    td {
+        padding: 0;
+    }
+    
+    .table {
+        width: 100%;
+        text-align: center;
+        border-spacing: 0px;
+    }
+    .table+.table+.table td:first-child {
+        text-align: right
+    }
+
+    .table.headline {
+        margin-bottom: 10px;
+    }
+
+    tr.invoive-info td {
+        padding: 10px;
+    }
+
+    .main-table td,
+    .tax-summ td,
+    .grand-total-summ td {
+        padding: 10px 5px;
+        font-size: 15px;
+    }
+    table.table.tax-total-summ{
+      margin-top: 20px;
+    }
+    @media print {
+       table.table.tax-total-summ{
+        margin-top: 70pt;
+      } 
+    }
+    table.table.tax-total-summ{}
+    table.table.tax-total-summ .table td:first-child{text-align: center}
+
+    .main-table tr td:last-child{
+        text-align: right;
+    }
+    table.table.sptable-total tbody tr:last-child td:first-child {
+    	position: relative;font-size: 0
+    }
+	table.table.sptable-total tbody tr:last-child td:first-child:after {
+		content: "Total";
+    	font-size: 14px;
+    	font-weight: bold;
+	}
+
+    .table+.table {
+    	border: 1px solid #000!important;
+	}
+	tr.invoive-info td {
+    	border: 1px solid #000;
+	}
+	tr.invoive-info td:first-child {
+    	border-right: none!important;
+	}
+	tr.invoive-info td:last-child {
+    	border-left: none!important;
+	}
+    .table tr td,.table tr th{border-left: 1px solid #000!important;
+    padding-bottom: 1px;}
+	.table+.table tr th{border-bottom: 1px solid #000!important;}
+	.table+.table tr td{border-bottom: 1px solid #000!important;}
+	.table+.table tr:last-child td{border-bottom: none!important}
+	/*.table+.table tr td:first-child,.table+.table tr th:first-child{border-left: none!important}*/
+   tr.heading {
+    font-size: 12px;
+  }
+.sub-table tr td {
+    border-bottom: 1px solid #000!important;
+  }
+ 
+    </style>
+</head>
+
+<body style="padding: 10px">
+    <table class="table headline">
+        <thead>
+            <tr>
+                <td colspan="2" style="border-left: 0 !important;">
+                    <div class="header">
+                        <!-- <table class="table headline" >
+                            <tr>
+                                <td width="200px;" style="border-left: 0 !important;">
+                                <img width='130px;height: 130px;' src="http://fms.local/qplmnudp/supplierlogo/2649/LOGO (2).png" alt="Logo">
+                                </td>
+                                <td style="border-left: 0 !important;">
+                                    <h4>JAYBHAVANI VADAPAV PRIVATE LIMITED- SANTEJ INDIA</h4>
+                                    <table class="table headline">
+                                        <tr>
+                                            <td style="border-left: 0 !important;width:50%;text-align:left;font-size:13px;">
+                                                <p>EXPORTER/SHIPPER</p>
+                                                <P>Reg Office Address: 312 Sahajanand Palace,Opp Rahul Tower,100ft Road, Satellite,Ahmedabad-380015 <br>Email: finance@jbvfoods.com ,Phone No: 7575805496</P>
+                                                                                                    <p> <b>GST NO & Pan: <b/>24AADCJ2109D2Z7</p>
+                                                                                                <p>FSSAI No: 10019021004677</p>                                                                                            </td>
+                                            <td style="border-left: 0 !important;width:50%;">
+                                                <p style="text-align: left;float: right;font-size:13px;">Factory Address: Plot No.2, Ambica Estate, Kothari Cross Road, Santej, Dist.Gandhinagar 380060</p>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table> -->
+                                                <!-- <div class="container-fluid">
+                            <div class="row">
+                                                                    <div class="col-md">
+                                        <label><strong>CONTAINER NO. : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>C/LIN SEAL NO : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>S/LIN SEAL NO : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>PRE CARRAIGE : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>VESSEL : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>PORT OF DISCHARGE : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>FINAL DESTINATION : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>POINT AND COUNTRY OF ORIGIN : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>COUNTRY AND PLACE OF FINAL DESTINATION : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>PLACE OF RECIEPT OF PRECARRAIGE : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                                    <div class="col-md">
+                                        <label><strong>PACKAGING : </strong></label>
+                                        <span>1</span>
+                                    </div>
+                                                            </div>
+                        </div> -->
+                        <table class="sub-table" style="width: 100%;">
+                            <tr>
+                                <td colspan="4" style="border: 1px solid #000;"><h3>EXPORT INVOICE</h3></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 850px;">
+                                    <table style="width: 100%; text-align:left;">
+                                        <tr>
+                                            <td style="border-left:none !important;"><b>EXPORTER/SHIPPER:</b> </td>
+                                            
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left:none !important;">JAYBHAVANI VADAPAV PRIVATE LIMITED- SANTEJ INDIA</td>
+                                            
+                                        </tr>
+                                        <tr>
+                                        <td style="border-left:none !important;">Plot No.2, Ambica Estate, Kothari Cross Road, Santej, Dist.Gandhinagar 380060</td>
+                                            
+                                        </tr>
+                                        <tr>
+                                        <td style="border-bottom: none !important; border-left:none !important;">TALUKA- KALOL, DISTRICT- GANDHINAGAR, GUJARAT-380060, INDIA</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td style="width: 80px;">
+                                <img width='125px;height: 125px;' src="http://fms.local/qplmnudp/supplierlogo/2649/LOGO (2).png" alt="Logo">
+                                </td>
+                                <td style="width: 0px;  border-left:none !important;"></td>
+                                <td style="width: 400px; border-right: 1px solid #000;">
+                                    <table style="width: 100%; height:150px;">
+                                        <tr>
+                                            <td style="border-left: none !important; text-align:left;"><b>I.E.C.</b></td>
+                                            <td style=" text-align:left;"><b>INVOICE NO:</b>INV-013</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left: none !important; text-align:left;">AADCJ2109D</td>
+                                            <td style=" text-align:left;"><b>INVOICE DATE :</b> 10/02/2026</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left: none !important; text-align:left;"><b>Order Number</b></td>
+                                            <td style=" text-align:left;">ORD0000022</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="border-left: none !important; border-bottom:none !important;"><b>FSSAI:</b>10019021004677</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="1">
+                                    <table style="width: 100%;">
+                                        <tr>
+                                            <td style="border-left: none !important;"><b>PAN & GST</b></td>
+                                            <td style="border-right: none !important;">AADCJ2109D&24AADCJ2109D2Z7</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="border-bottom: none !important; border-left: none !important;">
+                                                CONTACT PERSON NAME:LALATENDU PANDA<b> , </b>MobileNo:8200393066<b> , </b>Email:CEO@JBVINDIA.COM                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td colspan="2" style="border-bottom: none !important;"></td>
+                                <td  style="border-right: 1px solid #000 !important;text-align:left;"><b>US FDA REGISTRATION No:</b>12740096372 </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <table style="width: 100%; text-align:left;">
+                                        <tr>
+                                            <td style="border-left:none !important;"><b>CONSIGNEE:</b></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left:none !important;">JBV CALI LLC</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left:none !important;">1240 N DARLINGTON CIRCLE, HOFFMAN ESTATES IL 60169 UNITED STATE</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left:none !important;">CONTACT: Mr.RUSHI THAKKER<b> , </b>ContactNo:8479876854<b> , </b>Email:rushi@jbvusa.com</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left:none !important;"><b>NOTIFY PARTY:</b></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left:none !important;">JBV CALI LLC</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left:none !important; border-bottom:none !important; ">1240 N DARLINGTON CIRCLE, HOFFMAN ESTATES IL 60169 UNITED STATE</td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td style="border-bottom:none !important;"></td>
+                                <td style="border-left:none !important;"></td>
+                                <td style=" border-right: 1px solid #000;">
+                               
+                                    <table style="width: 100%; text-align:left;">
+                                        <tr>
+                                            <td style="border-left:none !important; "><b>POINT AND COUNTRY OF ORIGIN:</b>  1</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left:none !important; "><b>COUNTRY AND PLACE OF FINAL DESTINATION: </b> 1</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left: none !important; padding:10px; ">TERMS OF SHIPPMENT C&I 100% ADVANCE</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-left: none !important; padding:10px; border-bottom: none !important;"><b>NUMBER OF CARTONS:</b> 1</td>
+                                        </tr>
+                                        <!-- <tr>
+                                            <td style="border-left: none !important; border-bottom:none !important;"><b>PLACE OF RECIEPT OF PRECARRAIGE:</b>   1</td>
+                                        </tr> -->
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <table style="width: 100%; text-align:left;">
+                                        <tr>
+                                            <td style="border-left:none !important; "><b>PRE CARRAIGE:</b>1</td>
+                                        </tr>
+                                        <tr>
+                                            <td  style="border-left:none !important; border-bottom:none !important; "><b>VESSEL:</b>1                                            <td style="border: 1px solid #000; !important; border-bottom:none !important; border-right:none !important; "><b> PORT OF LOADING:</b> MUNDRA, GUJARAT, INDIA </td>
+                                        
+                                        </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td  style="border-bottom:none !important;"></td>
+                                <td style="border:none !important;"></td>
+                                <td style="border-right:solid 1px #000;"><b>PLACE OF RECIEPT OF PRECARRAIGE:</b> 1</td>
+                                </tr>
+                            <tr>
+                                <td>
+                                    <table style="width: 100%;">
+                                        <tr>
+                                            <td style="border-left:none !important;"><b>PORT OF DISCHARGE:</b></td>
+                                            <td style="border-left:none !important;"><b>FINAL DESTINATION:</b></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="border-bottom:none !important;border-left:none !important;">1</td>
+                                            <td style="border-bottom:none !important;"> 1</td>
+                                        </tr>
+                                    </table>
+                                    <td></td>
+                                    <td  style="border-left:none !important;"></td>
+                                    <td style="border-right:solid 1px #000;">
+                                        <table style="width: 100%;">
+                                            <tr>
+                                                <td style="border-left: none !important;border-bottom:none !important;"><b>LUT Number:</b>AD240324165728W</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+      </thead>
+        <!-- <tbody>
+                <tr>
+                    <td style="text-align: left;"></td>
+                                        <td style="border-left: 0px solid #000!important; border-bottom: 0px solid #000!important;"></td>
+                                    </tr>
+                <tr>
+                   <td style='text-align: right;border-left:0 !important;'><b>Tax Invoice</b></td> 
+                </tr>
+            <tr class="invoive-info">
+                <td style="text-align: left;">
+                    <b>M/s. JBV CALI LLC</b>
+                    <p>1240 N DARLINGTON CIRCLE, HOFFMAN ESTATES IL 60169 UNITED STATE</p>                                        
+                </td>
+                <td width="50%">
+                    <span style="text-align: left;float: right">
+                        <p class="invoice-no"><span><b>Invoice No.:</b></span>INV-013</p>
+                                                                        <p class="invoice-date"><span><b> Invoice Date:</b></span>02 Oct 26</p>
+                    </span>
+                </td>
+            </tr>
+        </tbody> -->
+    </table>
+    <table class="table main-table" style="text-align: center">
+        <thead>
+            <tr class="heading">
+                <th width="9%">Marks & Nos Container No.</th>
+                <th width="2%">Sl.No.</th>
+                <th width="17%">Item</th>
+                <th width="7%">HSN Code.</th>
+                                <th width="7%">HTSN Code.</th>
+               <!-- <th width="7%">FDA Product Code.</th>-->
+                             <!--    <th width="4%">Ordered Qty</th>
+                <th width="4%">Approved Qty</th> -->
+                <!-- <th width="4%">Dispatched Qty</th> -->
+                <th width="6%">Billed Quantity</th>
+                <th width="5%">Base UOM</th>
+                <th width="6%">Quantity/ Carton in Kg/Pkts</th>
+               
+                <th width="7%">NO. OF CARTONS</th>
+                <th width="7%">Transaction UOM</th>
+                <th width="7%">Rate / UOM INR (C&I)</th>
+                <!-- <th width="9.2%">No of Pallets</th> -->
+                <!-- <th width="6%">Dis.</th> -->
+                <!-- <th width="7%">Taxable Amount</th> -->
+                 <!-- <th width="4%">CESS</th> -->
+                <!-- <th width="5%">Tax(%)</th> -->
+                                <!-- <th width="7%" class="showtaxes" data-taxid="3" data-applicableon="1">IGST</th> -->
+                               <th width="10%">Amount in INR</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+                                <tr data-orderitemid=41>
+               
+                    
+                                                            <td rowspan="1"><b>CONTAINER NO:</b>1</td>
+                            
+                                                    
+
+                        <td>1</td>
+                        <td >VADA VAGHAR FROZEN 1 KG</td>
+                        <td>20049000</td>
+                                                    <td></td>
+                            <!--<td></td>-->
+                                                <td>2.00</td>
+                        <td>KG</td>
+                        <td>2.00</td> 
+                        <td>1</td>
+                        <td>CTN</td>
+                        <td>270.00</td>
+                        <!-- <td>INF</td> -->
+                        
+                        <td>540.00</td>
+                    
+                </tr>
+                                <tr><td>2</td><td>PACKAGING</td><td style='text-align: center' colspan='9'>-</td></tr>            
+        </tbody>
+    </table>
+    <!-- <table class="table tax-summ" style="text-align: right">
+        <tbody>
+            <tr>
+                <td>Sub Total:</td>
+                <td width="8%">270.00</td>
+            </tr>
+            <tr>
+                <td>Discount:</td>
+                <td width="8%">0.00</td>
+            </tr>
+            <tr>
+                <td>Tax Amount:</td>
+                <td width="8%">0.00</td>
+            </tr>
+            <tr>
+                <td>Additional Charges:</td>
+                <td width="8%">0.00</td>
+            </tr>
+            <tr>
+                <td>Round Off:</td>
+                <td width="8%">0.00</td>
+            </tr>
+        </tbody>
+    </table> -->
+    <table class="table grand-total-summ">
+        <tbody>
+            <tr>
+                <td></td>
+                <!-- <td width="9.4%" style="text-align:left; padding: 10px"><b>Total Cartons:</b>&nbsp; 4</td> -->
+                <!-- <td></td> -->
+                <!-- <td>
+                    <h3>Grand Total:</h3>
+                </td> -->
+                <!-- <td width="8%"><b>0.00</b></td> -->
+                <!-- <td width="8%"><b>270.00</b></td> -->
+                <!-- <td width="8%"><b>-</b></td> -->
+                                   <!-- <td width="8%">0.00</td> -->
+                                 <td width="10.3%"><b>Grand Total:</b>&nbsp;540</td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table tax-total-summ">
+        <tr>
+            <td style="text-align:center"><b>NET WEIGHT IN KGS:</b> 0</td>
+            <td><b>NO. OF CARTONS</b></td>
+            <td rowspan="2"><b>Total Value</b></td>
+            <td rowspan="2">INR</td>
+            <td rowspan="2">540</td>                                                                             
+        </tr>
+        <tr>
+            <td style="text-align:center"><b>GROSS WEIGHT IN KGS:</b> 1</td>
+            <td>1</td>
+        </tr>
+    </table>
+    <table class="table tax-total-summ">
+        <tr>
+            <td width="40%" style="text-align: left;padding-left: 10px">
+                <!-- p>Amount Chargeable in Words: <br><strong></strong></p -->
+                <p><strong>Amount Chargeable:</strong>Rupees Five Hundred  Forty     Only</p>
+
+            </td>
+            <td style="border-left:none">
+                <!-- <table class="table sptable-total" width="100%">
+                    <thead>
+                        <tr>
+                           
+                                                        <th class="showtaxes">Rate</th>
+                                                       <th class="showtaxes">Quantity</th>
+                                                       <th class="showtaxes">Gross</th>
+                                                       <th class="showtaxes">IGST</th>
+                                                   </tr>
+                    </thead>
+                    <tbody>
+                        
+                                                     <tr>
+                                                             <td>0.00  </td>
+                                                                    <td>2.00  </td>
+                                                                    <td>270.00  </td>
+                                                                    <td>0.00  </td>
+                                                              </tr>
+                                                        <tr>
+                                                                  <td>0.00  </td>
+                                                                    <td>2.00  </td>
+                                                                    <td>270.00  </td>
+                                                                    <td>0.00  </td>
+                                                              </tr>
+                        </tr>
+                    </tbody>
+                </table> -->
+            </td>
+        </tr>
+        <tr>
+            <td width="50%" style="text-align: left">
+               <ul style="list-style-position: inside;">
+                 
+              <li><b>WE HERE BY CERTIFY THAT THE GOOD ARE OF INDIAN ORIGIN </b></li>
+              <li><b>Pan: & GST NO:</b>AADCJ2109D<b>&</b>24AADCJ2109D2Z7</li>
+              <li><b>I.E.C NO:</b>AADCJ2109D</li>
+              <li><b>FSSAI NO:</b>10019021004677</li>
+              <li><b>Rates are inclusive of Product Cost and Insurance. (C&I)</b></li>
+              <li>THIS SHIPMENT IS UNDER DUTY DRAWBACK CH-12 SERIAL NO 12A</li>
+              <li><b>WE INTEND TO CLAIM REWARDS UNDER MERCHANDISE EXPORT FROM INDIA SCHEME(MEIS)</b></li>
+              <li><b>Declaration :</b></li>
+              <li>We declare that this Invoice shows the Actual Price of the goods described and that all particulars are true and correct.</li>
+               </ul>
+            </td>
+            <td width="50%">
+              Authorized Signature </br>
+            </td>
+        </tr>  
+          
+    </table>
+    <b>Note:- This is a computer generated Invoice.</b>
+    <h5> Remarks: </h5>
+         
+</body>
+<script type="text/javascript" src="http://fms.local/assets/js//core/libraries/jquery.min.js"></script>
+
+</html>
+<script>
+ $(document).ready(function() {
+    window.print();
+   });
+
+</script>
